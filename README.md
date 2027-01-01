@@ -6,7 +6,7 @@
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-blue)](#compilers-and-build)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**Safe, simple, fast events for C++20.** A thread-safe event framework that prevents the usual
+**Safe, simple, fast events for C++20.** A thread-safe event library that prevents the usual
 callback bugs by itself, and turns the rest into compile errors.
 
 The library is a modern take on the observer pattern known from the Gang of Four (GoF): any callable
@@ -163,7 +163,7 @@ does not stop a call in progress.
 ## Documentation
 
 The [tutorial](docs/tutorial.md) for a first tour, [how-to guides](docs/how-to/) for tasks, and
-[the guarantees](docs/explanation/guarantees.md) the framework provides.
+[the guarantees](docs/explanation/guarantees.md) the library provides.
 
 ## Getting started
 

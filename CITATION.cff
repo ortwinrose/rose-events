@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: rose-events
-abstract: "A thread-safe event framework for C++20 with synchronous and asynchronous events."
+abstract: "A thread-safe event library for C++20 with synchronous and asynchronous events."
 authors:
   - family-names: Rose
     given-names: Ortwin

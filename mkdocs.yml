@@ -1,7 +1,7 @@
 # The documentation site: `zensical build --strict` builds it into site/, after `mrdocs mrdocs.yml` has
 # generated the reference into docs/reference/. Zensical reads the configuration format of MkDocs.
 site_name: rose-events
-site_description: "Safe, simple, fast events for C++20: a thread-safe event framework, a modern take on the observer pattern"
+site_description: "Safe, simple, fast events for C++20: a thread-safe event library, a modern take on the observer pattern"
 site_url: https://ortwinrose.github.io/rose-events/
 repo_url: https://github.com/ortwinrose/rose-events
 repo_name: ortwinrose/rose-events

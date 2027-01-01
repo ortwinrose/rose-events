@@ -1,6 +1,6 @@
 ﻿# rose-events
 
-**Safe, simple, fast events for C++20.** rose-events is a thread-safe event framework. It is a
+**Safe, simple, fast events for C++20.** rose-events is a thread-safe event library. It is a
 modern take on the observer pattern known from the Gang of Four (GoF), without the need for any base
 class. One part of a program emits an event, and other parts receive it through handlers they
 subscribed.
