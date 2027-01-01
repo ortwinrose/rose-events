@@ -1,0 +1,60 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img"
+     aria-label="rose-events: safe, simple, fast C++20 events. One emission reaches a lambda, a member function, a free function and an asynchronous queue; misuse is checked at compile time, failures are reported, and unsubscribing is safe across threads.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1025"/>
+      <stop offset="1" stop-color="#4a0e2b"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="0.42" cy="0.40" r="0.62" fx="0.40" fy="0.34">
+      <stop offset="0" stop-color="#fecdd3"/>
+      <stop offset="0.25" stop-color="#fda4af"/>
+      <stop offset="0.6" stop-color="#f43f5e"/>
+      <stop offset="1" stop-color="#e11d48"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#fda4af"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .title { font-size: 46px; font-weight: 700; fill: #ffffff; }
+    .tag { font-size: 26px; font-weight: 600; fill: #fda4af; }
+    .sub { font-size: 16px; fill: #cbd5e1; }
+    .small { font-size: 14px; fill: #e2e8f0; }
+    .check { font-size: 14px; fill: #86efac; }
+  </style>
+
+  <rect width="900" height="300" rx="18" fill="url(#bg)"/>
+
+  <!-- Brand: a stylised rose -->
+  <circle cx="62" cy="82" r="22" fill="url(#ball)"/>
+  <text class="title" x="96" y="98">rose-events</text>
+  <text class="tag" x="40" y="150">Safe. Simple. Fast.</text>
+  <text class="sub" x="40" y="184">Thread-safe C++20 events · sync &amp; async</text>
+  <text class="sub" x="40" y="208">Standard library only · MIT</text>
+
+  <!-- One emission, many kinds of handler -->
+  <circle cx="520" cy="128" r="30" fill="#e11d48"/>
+  <text x="520" y="133" text-anchor="middle" class="small" style="font-weight:600;fill:#fff">emit</text>
+
+  <path d="M546,113 L638,58" stroke="#fda4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M550,122 L638,104" stroke="#fda4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M550,134 L638,152" stroke="#fda4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M546,143 L638,198" stroke="#fda4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <g class="small" text-anchor="middle">
+    <rect x="642" y="40" width="220" height="34" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#fda4af"/>
+    <text x="752" y="62">lambda</text>
+    <rect x="642" y="86" width="220" height="34" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#fda4af"/>
+    <text x="752" y="108">member function</text>
+    <rect x="642" y="132" width="220" height="34" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#fda4af"/>
+    <text x="752" y="154">free function</text>
+    <rect x="642" y="178" width="220" height="34" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#fda4af"/>
+    <text x="752" y="200">async queue → thread pool</text>
+  </g>
+
+  <!-- Safety checks -->
+  <text class="check" x="470" y="246">✓ misuse fails to compile</text>
+  <text class="check" x="690" y="246">✓ every failure reported</text>
+  <text class="check" x="470" y="272">✓ safe to unsubscribe from any thread</text>
+</svg>

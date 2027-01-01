@@ -1,0 +1,41 @@
+# EditorConfig - https://editorconfig.org
+#
+# Line endings are LF everywhere. This mirrors .gitattributes (`* text=auto eol=lf`), which governs
+# what lands in the repository; this file governs what editors write to disk.
+root = true
+spelling_checkable_types = identifiers
+# strings,identifiers,comments
+
+# Without a BOM, Windows diff tools read UTF-8 as ANSI and garble every non-ASCII character. Only
+# the files that may hold non-ASCII text carry one: some tools cannot handle a BOM.
+[*]
+charset = utf-8
+end_of_line = lf
+trim_trailing_whitespace = true
+
+[*.{cpp,hpp,h,md,svg}]
+charset = utf-8-bom
+
+# Source files
+[*.{cpp,hpp,h}]
+indent_style = space
+indent_size = 3
+tab_width = 3
+rulers = 110
+
+[*.md]
+indent_style = space
+indent_size = 2
+# Two trailing spaces are a hard line break in Markdown - do not strip them
+trim_trailing_whitespace = false
+
+# ReSharper properties
+[*]
+resharper_allow_comment_after_lbrace = true
+resharper_empty_block_style = together_same_line
+resharper_simple_case_statement_style = line_break
+resharper_simple_embedded_statement_style = on_single_line
+
+# Xml files
+[*.xml]
+indent_size = 2

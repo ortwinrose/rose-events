@@ -1,0 +1,5 @@
+/* A remark is a block quote that starts with "Rem.:" */
+.md-typeset blockquote {
+   font-size: 0.9em;
+   font-style: italic;
+}

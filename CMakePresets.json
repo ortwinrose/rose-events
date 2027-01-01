@@ -1,0 +1,166 @@
+{
+   "version": 3,
+   "cmakeMinimumRequired": { "major": 3, "minor": 24, "patch": 0 },
+   "configurePresets": [
+      {
+         "name": "base",
+         "hidden": true,
+         "generator": "Ninja",
+         "binaryDir": "${sourceDir}/out/build/${presetName}",
+         "installDir": "${sourceDir}/out/install/${presetName}"
+      },
+      {
+         "name": "vcpkg",
+         "hidden": true,
+         "toolchainFile": "${sourceDir}/cmake/vcpkg-if-available.cmake",
+         "cacheVariables": { "VCPKG_MANIFEST_FEATURES": "tests;benchmarks" }
+      },
+      {
+         "name": "windows-base",
+         "hidden": true,
+         "inherits": [ "base", "vcpkg" ],
+         "cacheVariables": { "CMAKE_CXX_COMPILER": "cl.exe" },
+         "architecture": { "value": "x64", "strategy": "external" },
+         "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+      },
+      {
+         "name": "x64-debug",
+         "displayName": "x64 Debug",
+         "inherits": "windows-base",
+         "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+      },
+      {
+         "name": "x64-release",
+         "displayName": "x64 Release",
+         "inherits": "windows-base",
+         "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+      },
+      {
+         "name": "linux-base",
+         "hidden": true,
+         "inherits": [ "base", "vcpkg" ],
+         "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" }
+      },
+      {
+         "name": "linux-debug",
+         "displayName": "Linux Debug",
+         "inherits": "linux-base",
+         "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+      },
+      {
+         "name": "linux-release",
+         "displayName": "Linux Release",
+         "inherits": "linux-base",
+         "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+      },
+      {
+         "name": "linux-benchmark",
+         "displayName": "Linux Release for Benchmarks (this CPU only)",
+         "inherits": "linux-release",
+         "cacheVariables": {
+            "CMAKE_CXX_COMPILER": "g++-14",
+            "CMAKE_CXX_FLAGS": "-march=native -falign-functions=64 -falign-loops=64",
+            "CMAKE_INTERPROCEDURAL_OPTIMIZATION": "ON"
+         }
+      },
+      {
+         "name": "unix-base",
+         "hidden": true,
+         "inherits": "base",
+         "condition": { "type": "notEquals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+      },
+      {
+         "name": "clang-debug",
+         "displayName": "Clang Debug",
+         "inherits": [ "unix-base", "vcpkg" ],
+         "cacheVariables": { "CMAKE_CXX_COMPILER": "clang++", "CMAKE_BUILD_TYPE": "Debug" }
+      },
+      {
+         "name": "libcxx-debug",
+         "displayName": "Clang with libc++ Debug",
+         "inherits": "unix-base",
+         "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" },
+         "cacheVariables": {
+            "CMAKE_CXX_COMPILER": "clang++",
+            "CMAKE_CXX_FLAGS": "-stdlib=libc++",
+            "CMAKE_BUILD_TYPE": "Debug"
+         }
+      },
+      {
+         "name": "asan",
+         "displayName": "ASan and UBSan Debug",
+         "inherits": "unix-base",
+         "cacheVariables": {
+            "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+            "CMAKE_BUILD_TYPE": "Debug",
+            "ROSE_EVENTS_BUILD_BENCHMARKS": "OFF"
+         }
+      },
+      {
+         "name": "tsan",
+         "displayName": "TSan Debug (Clang)",
+         "inherits": "unix-base",
+         "cacheVariables": {
+            "CMAKE_CXX_COMPILER": "clang++",
+            "CMAKE_CXX_FLAGS": "-fsanitize=thread",
+            "CMAKE_BUILD_TYPE": "Debug",
+            "ROSE_EVENTS_BUILD_BENCHMARKS": "OFF"
+         }
+      },
+      {
+         "name": "coverage",
+         "displayName": "Coverage Debug (GCC 14)",
+         "inherits": "unix-base",
+         "cacheVariables": {
+            "CMAKE_CXX_COMPILER": "g++-14",
+            "CMAKE_CXX_FLAGS": "--coverage -fprofile-update=atomic",
+            "CMAKE_BUILD_TYPE": "Debug",
+            "ROSE_EVENTS_BUILD_BENCHMARKS": "OFF",
+            "ROSE_EVENTS_BUILD_EXAMPLES": "OFF"
+         }
+      }
+   ],
+   "testPresets": [
+      {
+         "name": "all",
+         "hidden": true,
+         "output": { "outputOnFailure": true }
+      },
+      {
+         "name": "quick",
+         "hidden": true,
+         "inherits": "all",
+         "filter": { "exclude": { "label": "compile-check" } }
+      },
+      { "name": "x64-debug", "inherits": "quick", "configurePreset": "x64-debug" },
+      { "name": "x64-debug-pre-checkin", "inherits": "all", "configurePreset": "x64-debug" },
+      { "name": "x64-release", "inherits": "quick", "configurePreset": "x64-release" },
+      { "name": "x64-release-pre-checkin", "inherits": "all", "configurePreset": "x64-release" },
+      { "name": "linux-debug", "inherits": "quick", "configurePreset": "linux-debug" },
+      { "name": "linux-debug-pre-checkin", "inherits": "all", "configurePreset": "linux-debug" },
+      { "name": "linux-release", "inherits": "quick", "configurePreset": "linux-release" },
+      { "name": "linux-release-pre-checkin", "inherits": "all", "configurePreset": "linux-release" },
+      { "name": "clang-debug", "inherits": "quick", "configurePreset": "clang-debug" },
+      { "name": "clang-debug-pre-checkin", "inherits": "all", "configurePreset": "clang-debug" },
+      { "name": "libcxx-debug", "inherits": "quick", "configurePreset": "libcxx-debug" },
+      { "name": "libcxx-debug-pre-checkin", "inherits": "all", "configurePreset": "libcxx-debug" },
+      {
+         "name": "asan",
+         "inherits": "quick",
+         "configurePreset": "asan",
+         "environment": { "UBSAN_OPTIONS": "print_stacktrace=1" }
+      },
+      {
+         "name": "tsan",
+         "inherits": "quick",
+         "configurePreset": "tsan",
+         "environment": { "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1" }
+      },
+      {
+         "name": "coverage",
+         "inherits": "quick",
+         "configurePreset": "coverage",
+         "execution": { "jobs": 1 }
+      }
+   ]
+}

@@ -1,0 +1,84 @@
+# The documentation site: `zensical build --strict` builds it into site/, after `mrdocs mrdocs.yml` has
+# generated the reference into docs/reference/. Zensical reads the configuration format of MkDocs.
+site_name: rose-events
+site_description: "Safe, simple, fast events for C++20: a thread-safe event framework, a modern take on the observer pattern"
+site_url: https://ortwinrose.github.io/rose-events/
+repo_url: https://github.com/ortwinrose/rose-events
+repo_name: ortwinrose/rose-events
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 Ortwin Rose. MIT license.
+
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - navigation.footer
+    - navigation.sections
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+extra_css:
+  - stylesheets/remarks.css   # remarks are block quotes: smaller and in italics
+  - stylesheets/tables.css    # code in the first column of a table stays on one line
+
+markdown_extensions:
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  # The code shown comes from the compiled programs in examples/guide, and their checked output
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+      dedent_subsections: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+# zensical serve also rebuilds when these change: the code and output the pages show, the README
+watch:
+  - examples/guide
+  - README.md
+
+# Working documents of the repository, not part of the site
+exclude_docs: |
+  Test_Coverage.md
+  *.txt
+
+nav:
+  - Home: index.md
+  - Tutorial: tutorial.md
+  - Rules: rules.md
+  - How-to guides:
+      - how-to/subscribe-handlers.md
+      - how-to/pass-arguments.md
+      - how-to/handle-failures.md
+      - how-to/class-hierarchies.md
+      - how-to/avoid-deadlocks.md
+      - how-to/custom-executor.md
+  - Explanation:
+      - explanation/guarantees.md
+      - explanation/design.md
+      - explanation/performance.md
+  - Reference: reference/rose_events.html
+  - Design record: adr/0002-custom-event-system.md
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn

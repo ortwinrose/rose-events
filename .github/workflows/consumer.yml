@@ -1,0 +1,88 @@
+name: Consumer
+
+# A user's project takes the library by find_package after an install, by FetchContent, by CPM and
+# by add_subdirectory, static and shared, and compiles with strict warnings. Only the build files, the
+# library's sources and the consumer project can change the outcome.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/CMakeLists.txt'
+      - 'cmake/**'
+      - 'include/**'
+      - 'src/**'
+      - 'tests/consumer/**'
+      - '.github/workflows/consumer.yml'
+  pull_request:
+    paths:
+      - '**/CMakeLists.txt'
+      - 'cmake/**'
+      - 'include/**'
+      - 'src/**'
+      - 'tests/consumer/**'
+      - '.github/workflows/consumer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  consumer:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "Linux GCC 14", os: ubuntu-24.04, cxx: g++-14 }
+          - { name: "Windows MSVC", os: windows-2022 }
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # CMake takes forward slashes only, also on Windows
+      - name: Set paths
+        run: |
+          root="$PWD"
+          [ "$RUNNER_OS" = Windows ] && root="$(cygpath -m "$root")"
+          echo "ROOT=$root" >> "$GITHUB_ENV"
+          echo "WORK=$(dirname "$root")/consumer-work" >> "$GITHUB_ENV"
+
+      - name: Install the library, static and shared
+        run: |
+          for shared in OFF ON; do
+            args=(-DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=$shared -DROSE_EVENTS_BUILD_TESTS=OFF
+                  -DROSE_EVENTS_BUILD_BENCHMARKS=OFF -DROSE_EVENTS_BUILD_EXAMPLES=OFF)
+            [ -n "${{ matrix.cxx }}" ] && args+=(-DCMAKE_CXX_COMPILER=${{ matrix.cxx }})
+            cmake -S "$ROOT" -B "$WORK/library-$shared" "${args[@]}"
+            cmake --build "$WORK/library-$shared" --config Release --parallel
+            cmake --install "$WORK/library-$shared" --config Release --prefix "$WORK/install-$shared"
+          done
+
+      - name: Build and run the consumer
+        run: |
+          consume() {   # name, then the consumer's cache entries
+            local name="$1"
+            shift
+            echo "::group::$name"
+            local args=(-DCMAKE_BUILD_TYPE=Release "$@")
+            [ -n "${{ matrix.cxx }}" ] && args+=(-DCMAKE_CXX_COMPILER=${{ matrix.cxx }})
+            cmake -S "$ROOT/tests/consumer" -B "$WORK/consumer-$name" "${args[@]}"
+            cmake --build "$WORK/consumer-$name" --config Release --parallel
+            ctest --test-dir "$WORK/consumer-$name" -C Release --output-on-failure
+            echo "::endgroup::"
+          }
+          consume package-static -DROSE_EVENTS_CONSUME=package "-DCMAKE_PREFIX_PATH=$WORK/install-OFF"
+          consume package-shared -DROSE_EVENTS_CONSUME=package "-DCMAKE_PREFIX_PATH=$WORK/install-ON"
+          consume fetch-shared -DROSE_EVENTS_CONSUME=fetch -DBUILD_SHARED_LIBS=ON \
+                  "-DROSE_EVENTS_GIT_REPOSITORY=$ROOT" -DROSE_EVENTS_GIT_TAG=${{ github.sha }}
+          consume cpm-static -DROSE_EVENTS_CONSUME=cpm \
+                  "-DROSE_EVENTS_GIT_REPOSITORY=$ROOT" -DROSE_EVENTS_GIT_TAG=${{ github.sha }}
+          consume subdirectory-static -DROSE_EVENTS_CONSUME=subdirectory "-DROSE_EVENTS_SOURCE_DIR=$ROOT"

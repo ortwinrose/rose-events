@@ -1,0 +1,77 @@
+# clang-format 22. Examples override the braces.
+---
+Language: Cpp
+BasedOnStyle: LLVM
+Standard: c++20
+ColumnLimit: 110
+IndentWidth: 3
+ContinuationIndentWidth: 3
+UseTab: Never
+AccessModifierOffset: -3
+NamespaceIndentation: None
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterCaseLabel: false
+  AfterClass: true
+  AfterControlStatement: Never
+  AfterEnum: true
+  AfterFunction: true
+  AfterNamespace: true
+  AfterStruct: true
+  AfterUnion: true
+  AfterExternBlock: true
+  BeforeCatch: true
+  BeforeElse: true
+  BeforeLambdaBody: false
+  BeforeWhile: false
+  IndentBraces: false
+  SplitEmptyFunction: false
+  SplitEmptyRecord: false
+  SplitEmptyNamespace: false
+PointerAlignment: Left
+ReferenceAlignment: Left
+SpaceAfterTemplateKeyword: true
+SpaceBeforeCpp11BracedList: true
+Cpp11BracedListStyle: false
+RequiresClausePosition: OwnLine
+IndentRequiresClause: true
+AlignAfterOpenBracket: Align
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+AllowShortBlocksOnASingleLine: Empty
+AllowShortLambdasOnASingleLine: All
+BreakTemplateDeclarations: Yes
+BreakConstructorInitializers: BeforeColon
+IncludeBlocks: Preserve
+IncludeCategories:
+  - Regex: "^<(gtest|gmock|benchmark)/"
+    Priority: 2
+  - Regex: "^<rose-events/"
+    Priority: 3
+  - Regex: "^<"
+    Priority: 1
+  - Regex: "^\""
+    Priority: 4
+SortIncludes: { Enabled: true, IgnoreCase: false }
+ReflowComments: false
+FixNamespaceComments: true
+KeepEmptyLines: { AtStartOfBlock: false }
+MaxEmptyLinesToKeep: 2
+EmptyLineBeforeAccessModifier: Leave
+IndentPPDirectives: AfterHash
+PPIndentWidth: 2
+AlignEscapedNewlines: DontAlign
+ConstructorInitializerIndentWidth: 3
+PackConstructorInitializers: BinPack
+AlignTrailingComments: { Kind: Always, OverEmptyLines: 0 }
+SpacesBeforeTrailingComments: 3
+# Used without a semicolon, which Clang's -Wextra-semi rejects outside functions
+StatementMacros:
+  - ROSE_EVENTS_DISABLE_WARNING_PUSH
+  - ROSE_EVENTS_DISABLE_WARNING_POP
+  - ROSE_EVENTS_DISABLE_WARNING_PADDING
+  - ROSE_EVENTS_DISABLE_WARNINGNR
+  - ROSE_EVENTS_SUPPRESS_WARNINGNR
+  - DISABLE_WARNING_GTEST_CORE_CHECK
+...

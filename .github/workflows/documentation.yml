@@ -1,0 +1,90 @@
+name: Documentation
+
+# Generates the reference and builds the site. An undocumented public name or a broken link fails the
+# run. The tag of a release also publishes the site on GitHub Pages; that needs Pages with the source
+# "GitHub Actions", and an environment github-pages that admits tags v*.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    # Not evaluated for tags
+    paths:
+      - 'docs/**'
+      - 'examples/guide/**'
+      - 'include/**'
+      - 'README.md'
+      - 'mkdocs.yml'
+      - 'mrdocs.yml'
+      - '.github/workflows/documentation.yml'
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'examples/guide/**'
+      - 'include/**'
+      - 'README.md'
+      - 'mkdocs.yml'
+      - 'mrdocs.yml'
+      - '.github/workflows/documentation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install MrDocs and Zensical
+        env:
+          MRDOCS_VERSION: 2026.11.10
+          MRDOCS_SHA256: c7e24b9986ec27740582a01b8ca6f86efcda105d0eaedb5faf10d9acf563ef14
+          ZENSICAL_VERSION: 0.1.8
+        run: |
+          archive="$RUNNER_TEMP/mrdocs.tar.xz"
+          curl -fsSL --retry 3 -o "$archive" \
+            "https://github.com/cppalliance/mrdocs/releases/download/$MRDOCS_VERSION/MrDocs-$MRDOCS_VERSION-Linux.tar.xz"
+          echo "$MRDOCS_SHA256  $archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/mrdocs"
+          tar -xf "$archive" -C "$RUNNER_TEMP/mrdocs" --strip-components=1
+          python3 -m venv "$RUNNER_TEMP/zensical"
+          "$RUNNER_TEMP/zensical/bin/pip" install --quiet "zensical==$ZENSICAL_VERSION"
+          echo "$RUNNER_TEMP/mrdocs/bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/zensical/bin" >> "$GITHUB_PATH"
+
+      - name: Generate the reference
+        run: mrdocs mrdocs.yml
+
+      - name: Build the site
+        run: zensical build --strict
+
+      - name: Keep the site for publication
+        if: github.ref_type == 'tag'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+  publish:
+    name: Publish the site
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

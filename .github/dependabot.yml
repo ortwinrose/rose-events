@@ -1,0 +1,10 @@
+# Keeps the actions current, which the workflows pin by commit hash: one pull request a month for all
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

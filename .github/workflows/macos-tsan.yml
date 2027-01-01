@@ -1,0 +1,29 @@
+name: macOS TSan
+
+# Manual only: Apple silicon under ThreadSanitizer, through the tsan preset. A release needs it.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tsan:
+    name: macOS TSan (Apple Clang)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Ninja
+        run: command -v ninja || brew install ninja
+
+      - name: Configure
+        run: |
+          clang++ --version
+          cmake --preset tsan
+
+      - name: Build
+        run: cmake --build out/build/tsan --parallel
+
+      - name: Test
+        run: ctest --preset tsan --parallel 3

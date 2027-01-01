@@ -1,0 +1,11 @@
+--8<-- [start:event]
+Device 3 failed
+Second handler got 42
+Emitter caught DeviceError for device 3
+--8<-- [end:event]
+--8<-- [start:delegate]
+Caller caught DeviceError for device 5
+--8<-- [end:delegate]
+--8<-- [start:subscribe-error]
+subscribe() refused: subscribe() requires a callable, not an empty one
+--8<-- [end:subscribe-error]

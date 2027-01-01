@@ -1,0 +1,33 @@
+name: Format
+
+# clang-format 22 only: older versions cannot read .clang-format, and newer ones may lay out the code
+# differently. scripts/check.sh runs the same check locally.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  clang-format:
+    name: clang-format
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install clang-format
+        run: |
+          python3 -m venv "$RUNNER_TEMP/format"
+          "$RUNNER_TEMP/format/bin/pip" install --quiet clang-format==22.1.8
+
+      - name: Check the format
+        run: |
+          git ls-files -z '*.h' '*.cpp' |
+            xargs -0 "$RUNNER_TEMP/format/bin/clang-format" --dry-run --Werror

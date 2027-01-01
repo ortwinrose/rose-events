@@ -1,0 +1,10 @@
+name: Documentation problem
+description: Something in the documentation is wrong, missing or unclear.
+labels: [documentation]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Which page, and what is wrong or unclear?
+    validations:
+      required: true

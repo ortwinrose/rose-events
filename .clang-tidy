@@ -1,0 +1,10 @@
+# The checks for all rose-events code; Visual Studio and a command-line clang-tidy both read this file.
+# Off: checks that object to every use of a construct the code needs, such as operator[].
+Checks: >-
+  -*,bugprone-*,cppcoreguidelines-*,performance-*,cert-*,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-avoid-do-while,
+  -cppcoreguidelines-pro-bounds-avoid-unchecked-container-access
+
+# Report only in our own sources: vcpkg's headers (fmt, gtest) are included as user headers.
+HeaderFilterRegex: '.*[\\/](include[\\/]rose-events|src|tests|benchmarks)[\\/].*'

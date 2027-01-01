@@ -1,0 +1,32 @@
+name: Linux
+
+# A merge requires this workflow, so pull requests have no path filter: GitHub would wait forever for a
+# check that a filter skips.
+on:
+  push:
+    branches: [main]
+    # Documentation alone gives nothing to build or test
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    uses: ./.github/workflows/build-and-test.yml
+    with:
+      configurations: |
+        [
+          { "name": "Linux GCC 13", "os": "ubuntu-24.04", "cxx": "g++-13", "config": "Release" },
+          { "name": "Linux GCC 14 Debug", "os": "ubuntu-24.04", "cxx": "g++-14", "config": "Debug",
+            "cxxflags": "-D_GLIBCXX_ASSERTIONS" },
+          { "name": "Linux Clang 18", "os": "ubuntu-24.04", "cxx": "clang++-18", "config": "Release" }
+        ]

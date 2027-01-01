@@ -1,0 +1,22 @@
+name: Feature request
+description: Propose a new feature or a change of behaviour.
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: What do you want to achieve in your program, and what stands in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: >-
+        How could the library help? The
+        [design record](https://github.com/ortwinrose/rose-events/blob/main/docs/adr/0002-custom-event-system.md#alternatives-considered)
+        explains why it leaves out some features.
+  - type: textarea
+    id: workaround
+    attributes:
+      label: What do you do today instead?

@@ -1,0 +1,10 @@
+/* Code in the first column of a table, such as a type name, stays on one line */
+.md-typeset table:not([class]) td:first-child code {
+   white-space: nowrap;
+}
+
+/* A table of eight or more columns gets narrow ones, so that all fit without scrolling sideways */
+.md-typeset table:not([class]):has(th:nth-child(8)) :is(th, td) {
+   min-width: 0;
+   padding-inline: 0.4em;
+}

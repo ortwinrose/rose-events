@@ -1,0 +1,79 @@
+name: Build and test
+
+# Called by one workflow per platform, so that each platform has a badge of its own.
+on:
+  workflow_call:
+    inputs:
+      configurations:
+        description: 'JSON list of matrix entries: name, os, config; optionally cxx, cxxflags, xcode'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.configurations) }}
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The image names some versions without ".0": Xcode_16.app
+      - name: Select Xcode
+        if: matrix.xcode
+        run: |
+          app="/Applications/Xcode_${{ matrix.xcode }}.app"
+          [ -d "$app" ] || { app="/Applications/Xcode_${{ matrix.xcode }}"; app="${app%.0}.app"; }
+          sudo xcode-select -s "$app"
+          clang++ --version
+
+      # CMake takes forward slashes only, also on Windows
+      - name: Set vcpkg paths
+        run: |
+          temp="$RUNNER_TEMP"
+          [ "$RUNNER_OS" = Windows ] && temp="$(cygpath -m "$temp")"
+          echo "VCPKG_ROOT=$temp/vcpkg" >> "$GITHUB_ENV"
+          echo "VCPKG_DEFAULT_BINARY_CACHE=$temp/vcpkg-cache" >> "$GITHUB_ENV"
+          mkdir -p "$temp/vcpkg-cache"
+
+      # The tool at the baseline of vcpkg-configuration.json; the toolchain file bootstraps it
+      - name: Fetch vcpkg
+        run: |
+          baseline="$(sed -n 's/.*"baseline": *"\([0-9a-f]*\)".*/\1/p' vcpkg-configuration.json)"
+          git init -q "$VCPKG_ROOT"
+          git -C "$VCPKG_ROOT" fetch -q --depth 1 https://github.com/microsoft/vcpkg "$baseline"
+          git -C "$VCPKG_ROOT" checkout -q FETCH_HEAD
+
+      - name: Cache vcpkg packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-${{ matrix.name }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json') }}
+
+      - name: Configure
+        run: |
+          args=(-DCMAKE_BUILD_TYPE=${{ matrix.config }}
+                -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
+                -DVCPKG_MANIFEST_FEATURES=tests
+                -DROSE_EVENTS_BUILD_BENCHMARKS=OFF
+                -DCMAKE_COMPILE_WARNING_AS_ERROR=ON)
+          # Set only when given: an explicit CMAKE_CXX_FLAGS replaces MSVC's defaults, /EHsc among them
+          [ -n "${{ matrix.cxx }}" ] && args+=(-DCMAKE_CXX_COMPILER=${{ matrix.cxx }})
+          [ -n "${{ matrix.cxxflags }}" ] && args+=("-DCMAKE_CXX_FLAGS=${{ matrix.cxxflags }}")
+          cmake -S . -B build "${args[@]}"
+
+      - name: Build
+        run: cmake --build build --config ${{ matrix.config }} --parallel
+
+      # Includes the compile checks, which run one after another
+      - name: Test
+        run: ctest --test-dir build -C ${{ matrix.config }} --output-on-failure --parallel

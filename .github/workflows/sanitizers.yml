@@ -1,0 +1,127 @@
+name: Sanitizers and libc++
+
+# Debug builds under the sanitizers, and against libc++. Only the library, its tests, its examples
+# and its build can change the outcome.
+# A merge requires this workflow, so pull requests have no path filter: GitHub would wait forever for a
+# check that a filter skips.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'include/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'examples/**'
+      - '**/CMakeLists.txt'
+      - 'cmake/**'
+      - 'CMakePresets.json'
+      - '.github/workflows/sanitizers.yml'
+      - '!tests/consumer/**'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LLVM_VERSION: 18.1.8
+
+jobs:
+  preset:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os || 'ubuntu-24.04' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "ASan and UBSan (GCC 13)", preset: asan, test: asan, cxx: g++-13 }
+          - { name: "TSan (Clang 18)", preset: tsan, test: tsan, cxx: clang++-18 }
+          # The weaker memory model of ARM64 shows missing memory orderings that x86-64 forgives
+          - { name: "TSan (Clang 18, ARM64)", preset: tsan, test: tsan, cxx: clang++-18,
+              os: ubuntu-24.04-arm }
+          - { name: "libc++ 18 (Clang 18)", preset: libcxx-debug, test: libcxx-debug-pre-checkin,
+              cxx: clang++-18, packages: "libc++-18-dev libc++abi-18-dev" }
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The kernel randomizes more address bits than the sanitizers of these compilers accept
+      - name: Narrow the address randomization
+        run: sudo sysctl vm.mmap_rnd_bits=28
+
+      - name: Install packages
+        if: matrix.packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ${{ matrix.packages }}
+
+      # GoogleTest is always downloaded, so that it gets the preset's flags
+      - name: Configure
+        run: |
+          command -v ninja || { sudo apt-get update -q && sudo apt-get install -y -q ninja-build; }
+          cmake --preset ${{ matrix.preset }} -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} \
+                -DROSE_EVENTS_BUILD_BENCHMARKS=OFF -DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=NEVER
+
+      - name: Build
+        run: cmake --build out/build/${{ matrix.preset }} --parallel
+
+      - name: Test
+        run: ctest --preset ${{ matrix.test }} --parallel 4
+
+  # The libc++ of the distribution is not instrumented, so TSan cannot see its atomic operations and
+  # reports races that are none. This job builds libc++ with TSan, once per LLVM version.
+  libcxx-tsan:
+    name: TSan with libc++ (Clang 18)
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Narrow the address randomization
+        run: sudo sysctl vm.mmap_rnd_bits=28
+
+      - name: Cache libc++ with TSan
+        id: cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/libcxx-tsan
+          key: libcxx-tsan-${{ env.LLVM_VERSION }}-clang-18
+
+      - name: Build libc++ with TSan
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          command -v ninja || { sudo apt-get update -q && sudo apt-get install -y -q ninja-build; }
+          src="llvm-project-$LLVM_VERSION.src"
+          curl -sSfL -o "$RUNNER_TEMP/llvm.tar.xz" \
+               "https://github.com/llvm/llvm-project/releases/download/llvmorg-$LLVM_VERSION/$src.tar.xz"
+          tar -xJf "$RUNNER_TEMP/llvm.tar.xz" -C "$RUNNER_TEMP" \
+              "$src/runtimes" "$src/libcxx" "$src/libcxxabi" "$src/libunwind" "$src/cmake" \
+              "$src/llvm/cmake" "$src/llvm/utils" "$src/third-party"
+          cmake -G Ninja -S "$RUNNER_TEMP/$src/runtimes" -B "$RUNNER_TEMP/libcxx-build" \
+                -DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi;libunwind" -DCMAKE_BUILD_TYPE=Release \
+                -DCMAKE_C_COMPILER=clang-18 -DCMAKE_CXX_COMPILER=clang++-18 -DLLVM_USE_SANITIZER=Thread \
+                -DLIBCXX_INCLUDE_TESTS=OFF -DLIBCXX_INCLUDE_BENCHMARKS=OFF -DLIBCXXABI_INCLUDE_TESTS=OFF \
+                -DLIBUNWIND_INCLUDE_TESTS=OFF -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/libcxx-tsan"
+          cmake --build "$RUNNER_TEMP/libcxx-build" --target install
+
+      # Through the tsan preset, with the instrumented libc++ in place of the distribution's library
+      - name: Configure
+        run: |
+          command -v ninja || { sudo apt-get update -q && sudo apt-get install -y -q ninja-build; }
+          lib="$RUNNER_TEMP/libcxx-tsan"
+          link="-nostdlib++ -L$lib/lib -Wl,-rpath,$lib/lib -lc++"
+          cmake --preset tsan -DCMAKE_CXX_COMPILER=clang++-18 \
+                "-DCMAKE_CXX_FLAGS=-fsanitize=thread -nostdinc++ -isystem $lib/include/c++/v1" \
+                "-DCMAKE_EXE_LINKER_FLAGS=$link" "-DCMAKE_SHARED_LINKER_FLAGS=$link" \
+                "-DCMAKE_MODULE_LINKER_FLAGS=$link" \
+                -DROSE_EVENTS_BUILD_BENCHMARKS=OFF -DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=NEVER
+
+      - name: Build
+        run: cmake --build out/build/tsan --parallel
+
+      - name: Test
+        run: ctest --preset tsan --parallel 4

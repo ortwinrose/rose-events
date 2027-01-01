@@ -1,0 +1,81 @@
+name: CMake minimum
+
+# The oldest CMake that cmake_minimum_required names. Only the build files and the package versions
+# can raise it, so the job runs only when they change. It uses no preset and builds no consumer.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/CMakeLists.txt'
+      - 'cmake/**'
+      - 'vcpkg.json'
+      - 'vcpkg-configuration.json'
+      - '.github/workflows/cmake-minimum.yml'
+      - '!tests/consumer/**'
+  pull_request:
+    paths:
+      - '**/CMakeLists.txt'
+      - 'cmake/**'
+      - 'vcpkg.json'
+      - 'vcpkg-configuration.json'
+      - '.github/workflows/cmake-minimum.yml'
+      - '!tests/consumer/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Linux GCC 13, CMake 3.24.0
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install CMake 3.24.0
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cmake"
+          "$RUNNER_TEMP/cmake/bin/pip" install --quiet cmake==3.24.0
+          echo "$RUNNER_TEMP/cmake/bin" >> "$GITHUB_PATH"
+
+      - name: Set vcpkg paths
+        run: |
+          echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
+          echo "VCPKG_DEFAULT_BINARY_CACHE=$RUNNER_TEMP/vcpkg-cache" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/vcpkg-cache"
+
+      # The tool at the baseline of vcpkg-configuration.json; the toolchain file bootstraps it
+      - name: Fetch vcpkg
+        run: |
+          baseline="$(sed -n 's/.*"baseline": *"\([0-9a-f]*\)".*/\1/p' vcpkg-configuration.json)"
+          git init -q "$VCPKG_ROOT"
+          git -C "$VCPKG_ROOT" fetch -q --depth 1 https://github.com/microsoft/vcpkg "$baseline"
+          git -C "$VCPKG_ROOT" checkout -q FETCH_HEAD
+
+      # The packages of the GCC 13 job in linux.yml, which this job shares
+      - name: Cache vcpkg packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-Linux GCC 13-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json') }}
+
+      - name: Configure
+        run: |
+          cmake --version
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13 \
+                -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+                -DVCPKG_MANIFEST_FEATURES=tests -DROSE_EVENTS_BUILD_BENCHMARKS=OFF
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure --parallel 4

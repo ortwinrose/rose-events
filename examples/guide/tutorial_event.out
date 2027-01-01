@@ -1,0 +1,8 @@
+Log: 21.5
+--8<-- [start:lifetime]
+Log: 22
+Display: 22 degrees
+Log: 22.5
+--8<-- [end:lifetime]
+Still connected: false
+Fahrenheit: 70.7

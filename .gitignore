@@ -1,0 +1,18 @@
+# Build output: out/ is Visual Studio's default, build/ the usual one of a plain CMake build
+/out/
+/build/
+CMakeUserPresets.json
+
+# IDE state
+.vs/
+.idea/
+.vscode/
+*.DotSettings.user
+
+# OS
+.DS_Store
+Thumbs.db
+
+# The documentation site that zensical builds, and the reference that mrdocs generates for it
+/site/
+/docs/reference/

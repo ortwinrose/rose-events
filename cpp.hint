@@ -1,0 +1,41 @@
+// Hint file for Visual Studio's browsing database.
+// The warning macros expand to pragmas, which declare nothing.
+#define ROSE_EVENTS_DO_PRAGMA(X)
+#define ROSE_EVENTS_DISABLE_WARNING_PUSH
+#define ROSE_EVENTS_DISABLE_WARNING_POP
+#define ROSE_EVENTS_DISABLE_WARNINGNR(warningNumber)
+#define ROSE_EVENTS_SUPPRESS_WARNINGNR(warningNumber)
+#define ROSE_EVENTS_DISABLE_WARNING_PADDING
+#define DISABLE_WARNING_GTEST_CORE_CHECK
+
+// Event.h: linkage only, the declaration stays the same
+#define ROSE_EVENTS_API
+
+// detail/PlatformDefs.h: the inline namespace of the ABI
+#define ROSE_EVENTS_ABI_NAMESPACE v0_1
+
+// testEventsSharedPlugin.cpp: C linkage, for lookup by name after loading
+#define TEST_PLUGIN_API extern "C"
+
+// GoogleTest: a test is the body of a generated test class
+#define TEST(test_suite_name, test_name) void test_suite_name##_##test_name##_Test::TestBody()
+
+// GoogleTest: assertions are statements in a test body and declare nothing
+#define ADD_FAILURE()
+#define ASSERT_EQ(val1, val2)
+#define ASSERT_TRUE(condition)
+#define EXPECT_DOUBLE_EQ(val1, val2)
+#define EXPECT_EQ(val1, val2)
+#define EXPECT_EXIT(statement, predicate, regex)
+#define EXPECT_FALSE(condition)
+#define EXPECT_GT(val1, val2)
+#define EXPECT_LT(val1, val2)
+#define EXPECT_NE(val1, val2)
+#define EXPECT_NO_THROW(statement)
+#define EXPECT_THROW(statement, expected_exception)
+#define EXPECT_TRUE(condition)
+#define GTEST_FLAG_SET(name, value)
+#define GTEST_SKIP()
+
+// Google Benchmark: a registration is a static variable
+#define BENCHMARK(func) static auto func##_registration = ::benchmark::RegisterBenchmark(#func, func)

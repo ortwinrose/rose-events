@@ -1,0 +1,17 @@
+{
+  "name": "rose-events",
+  "version": "0.1.0",
+  "description": "Thread-safe C++20 events, synchronous and asynchronous",
+  "license": "MIT",
+  "dependencies": [],
+  "features": {
+    "tests": {
+      "description": "Unit tests",
+      "dependencies": [ "gtest" ]
+    },
+    "benchmarks": {
+      "description": "Benchmarks",
+      "dependencies": [ "benchmark" ]
+    }
+  }
+}

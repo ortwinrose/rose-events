@@ -1,0 +1,69 @@
+name: Bug report
+description: The library does not do what its documentation says, or does not compile.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Thank you for the report. If the defect corrupts memory or causes a data race, please report it
+        [privately](https://github.com/ortwinrose/rose-events/security/advisories/new) instead.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens, and what did you expect?
+      description: >-
+        Include the compiler's error message or the sanitizer's report, if there is one, and a
+        Compiler Explorer link if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: program
+    attributes:
+      label: A minimal program that shows the problem
+      description: Paste the code. It is shown as C++, so it needs no formatting.
+      render: cpp
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of rose-events
+      description: The release or the commit.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: compiler
+    attributes:
+      label: Compiler and its version
+      placeholder: GCC 14.2
+    validations:
+      required: true
+  - type: dropdown
+    id: standard-library
+    attributes:
+      label: Standard library
+      options:
+        - libstdc++ (default of GCC, and of Clang on Linux)
+        - libc++ (default of Apple Clang)
+        - Microsoft STL
+        - Other, or not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: standard
+    attributes:
+      label: C++ standard
+      options:
+        - C++20
+        - C++23
+        - Newer
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and processor
+      placeholder: Ubuntu 24.04, x86-64
+    validations:
+      required: true

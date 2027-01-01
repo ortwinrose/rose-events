@@ -1,0 +1,32 @@
+name: Windows
+
+# A merge requires this workflow, so pull requests have no path filter: GitHub would wait forever for a
+# check that a filter skips.
+on:
+  push:
+    branches: [main]
+    # Documentation alone gives nothing to build or test
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# The oldest supported MSVC, and the newest that GitHub offers. Visual Studio 2022 17.14 is the only
+# Visual Studio 2022 on GitHub's runners.
+jobs:
+  build-and-test:
+    uses: ./.github/workflows/build-and-test.yml
+    with:
+      configurations: |
+        [
+          { "name": "Windows MSVC 2022", "os": "windows-2022", "config": "Release" },
+          { "name": "Windows MSVC latest", "os": "windows-latest", "config": "Release" }
+        ]

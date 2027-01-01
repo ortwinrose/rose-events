@@ -1,0 +1,5 @@
+# gtest's macros trigger these checks in code we cannot change: TEST defines a static test_info_
+# per test and creates its factory with new; EXPECT_THROW and EXPECT_NO_THROW expand to a goto.
+# They would fire once per test, burying the findings in the code under test.
+InheritParentConfig: true
+Checks: '-cert-err58-cpp,-bugprone-throwing-static-initialization,-cppcoreguidelines-owning-memory,-cppcoreguidelines-avoid-non-const-global-variables,-cppcoreguidelines-avoid-goto'

@@ -1,0 +1,21 @@
+# The API reference, generated from the headers' documentation comments by MrDocs 2026.11.10.
+# `mrdocs mrdocs.yml` writes it into docs/reference/, which `zensical build` then copies into the site.
+# Any undocumented public name fails the run.
+compilation-database: CMakeLists.txt
+cmake: '-DROSE_EVENTS_BUILD_TESTS=OFF -DROSE_EVENTS_BUILD_EXAMPLES=OFF -DROSE_EVENTS_BUILD_BENCHMARKS=OFF'
+source-root: include
+input:
+  - include/rose-events
+include-symbols:
+  - 'rose_events::**'
+implementation-defined:
+  - 'rose_events::Internal::**'
+use-system-stdlib: false
+generator: html
+multipage: true
+output: docs/reference
+warn-if-undocumented: true
+warn-if-doc-error: true
+warn-no-paramdoc: true
+warn-broken-ref: true
+warn-as-error: true
