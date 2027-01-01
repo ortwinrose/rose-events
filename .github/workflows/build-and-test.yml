@@ -5,7 +5,7 @@ on:
   workflow_call:
     inputs:
       configurations:
-        description: 'JSON list of matrix entries: name, os, config; optionally cxx, cxxflags, xcode'
+        description: 'JSON list of matrix entries: name, os, config; optionally cxx, cxxstd, cxxflags, xcode'
         required: true
         type: string
 
@@ -68,6 +68,7 @@ jobs:
                 -DCMAKE_COMPILE_WARNING_AS_ERROR=ON)
           # Set only when given: an explicit CMAKE_CXX_FLAGS replaces MSVC's defaults, /EHsc among them
           [ -n "${{ matrix.cxx }}" ] && args+=(-DCMAKE_CXX_COMPILER=${{ matrix.cxx }})
+          [ -n "${{ matrix.cxxstd }}" ] && args+=(-DCMAKE_CXX_STANDARD=${{ matrix.cxxstd }})
           [ -n "${{ matrix.cxxflags }}" ] && args+=("-DCMAKE_CXX_FLAGS=${{ matrix.cxxflags }}")
           cmake -S . -B build "${args[@]}"
 
