@@ -55,7 +55,7 @@ The first release has no previous one, so it only records its results.
 
 ## 4. Release
 
-- [ ] Start the workflows *macOS TSan*, *Consumer* and *CMake minimum* by hand on that commit.
+- [ ] Start the workflows *Weekly*, *Consumer* and *CMake minimum* by hand on that commit.
 - [ ] Wait until every workflow is green on it.
 - [ ] Tag it: `git tag -a vX.Y.Z -m "rose-events X.Y.Z"`, then `git push origin vX.Y.Z`.
 - [ ] Create the GitHub release from the tag. Its notes are the changelog's section of this version.

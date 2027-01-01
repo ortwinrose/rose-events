@@ -23,13 +23,8 @@ step "Debug build"
 cmake --preset linux-debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 cmake --build out/build/linux-debug --parallel
 
-# The tests instantiate the library's templates, so they are analyzed too, but only findings in the
-# library count
 step "clang-tidy"
-library=$(git ls-files 'include/*.h' 'src/*.cpp' | sed 's/.*/{"name":"&"}/' | paste -sd,)
-printf '%s\0' src/EventState.cpp tests/testEvents.cpp tests/testEventsAsync.cpp tests/testEventsShared.cpp |
-   xargs -0 -n 1 -P 4 clang-tidy -p out/build/linux-debug --quiet --warnings-as-errors='*' \
-      --line-filter="[$library]"
+scripts/clang-tidy.sh out/build/linux-debug
 
 step "Tests in Debug"
 ctest --preset linux-debug-pre-checkin --parallel 4
