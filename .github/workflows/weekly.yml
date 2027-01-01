@@ -1,0 +1,84 @@
+name: Weekly
+
+# What takes too long for each pull request: the tests 100 times in a row, which finds rare
+# interleavings and unstable tests, and ThreadSanitizer on Apple silicon. A release needs it.
+on:
+  schedule:
+    - cron: '17 5 * * 0'   # Sundays, 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repeat:
+    name: 100 times, ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "Linux GCC 14", os: ubuntu-24.04, cxx: g++-14, packages: g++-14 }
+          - { name: "Linux libc++ 18 (Clang 18)", os: ubuntu-24.04, cxx: clang++-18,
+              cxxflags: "-stdlib=libc++", packages: "clang-18 libc++-18-dev libc++abi-18-dev" }
+          - { name: "Linux ARM64 GCC 14", os: ubuntu-24.04-arm, cxx: g++-14, packages: g++-14 }
+          - { name: "Linux ARM64 Clang 18", os: ubuntu-24.04-arm, cxx: clang++-18, packages: clang-18 }
+          - { name: "macOS Apple Clang latest", os: macos-latest, cxx: clang++ }
+          - { name: "Windows MSVC latest", os: windows-latest }
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install packages
+        if: matrix.packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ${{ matrix.packages }}
+
+      # GoogleTest is always downloaded, so that it uses the same standard library as the tests
+      - name: Configure
+        run: |
+          args=(-DCMAKE_BUILD_TYPE=Release -DROSE_EVENTS_BUILD_BENCHMARKS=OFF
+                -DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=NEVER)
+          # Set only when given: an explicit CMAKE_CXX_FLAGS replaces MSVC's defaults, /EHsc among them
+          [ -n "${{ matrix.cxx }}" ] && args+=(-DCMAKE_CXX_COMPILER=${{ matrix.cxx }})
+          [ -n "${{ matrix.cxxflags }}" ] && args+=("-DCMAKE_CXX_FLAGS=${{ matrix.cxxflags }}")
+          cmake -S . -B build "${args[@]}"
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      # Without the compile checks, whose result does not vary
+      - name: Test
+        run: >-
+          ctest --test-dir build -C Release --output-on-failure --parallel 4
+          -LE compile-check --repeat until-fail:100
+
+  macos-tsan:
+    name: macOS TSan (Apple Clang)
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Ninja
+        run: command -v ninja || brew install ninja
+
+      - name: Configure
+        run: |
+          clang++ --version
+          cmake --preset tsan
+
+      - name: Build
+        run: cmake --build out/build/tsan --parallel
+
+      - name: Test
+        run: ctest --preset tsan --parallel 3
