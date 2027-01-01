@@ -198,7 +198,7 @@ ctest --preset linux-release                # test
 ## Compilers and build
 
 <!-- --8<-- [start:requirements] -->
-- C++20, with exceptions and threads.
+- C++20, with exceptions and threads. It also compiles as C++23.
 - Tested with GCC 13 and 14, Clang 18 with libstdc++ or with libc++ 18 and 20, Apple Clang 16 to 21,
   and MSVC from Visual Studio 2022 17.14 to Visual Studio 2026.
 - Headers plus one source file, which holds the process-wide state. Build it as a shared library

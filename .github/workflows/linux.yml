@@ -28,5 +28,7 @@ jobs:
           { "name": "Linux GCC 13", "os": "ubuntu-24.04", "cxx": "g++-13", "config": "Release" },
           { "name": "Linux GCC 14 Debug", "os": "ubuntu-24.04", "cxx": "g++-14", "config": "Debug",
             "cxxflags": "-D_GLIBCXX_ASSERTIONS" },
+          { "name": "Linux GCC 14 C++23", "os": "ubuntu-24.04", "cxx": "g++-14", "cxxstd": "23",
+            "config": "Release" },
           { "name": "Linux Clang 18", "os": "ubuntu-24.04", "cxx": "clang++-18", "config": "Release" }
         ]
