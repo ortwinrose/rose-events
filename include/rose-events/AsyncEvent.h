@@ -494,7 +494,12 @@ ROSE_EVENTS_DISABLE_WARNING_POP
 ///
 /// @tparam Signature The handlers' signature, `void(Args...)`.
 template <class Signature>
-class AsyncEvent;
+class AsyncEvent
+{
+   static_assert(Internal::DependentFalse<Signature>,
+                 "AsyncEvent takes a signature that returns void, e.g. AsyncEvent<void(int)>; "
+                 "use a Delegate for a handler that returns a value");
+};
 
 /// An `AsyncEvent` whose handlers have the signature `void(Args...)`.
 ///

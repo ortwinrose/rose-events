@@ -119,6 +119,10 @@ void check()
 #elif defined(CHECK_REJECT_DELEGATE_GENERIC_RETURN_TYPE)
    Delegate<long(int)> del;
    auto sub = del.subscribe([](auto value) { return value; });
+#elif defined(CHECK_REJECT_EVENT_SIGNATURE_WITH_RESULT)
+   Event<double(double)> evt;
+#elif defined(CHECK_REJECT_ASYNC_SIGNATURE_WITH_RESULT)
+   AsyncEvent<double(double)> evt;
 #elif defined(CHECK_REJECT_EVENT_RETURN_VALUE)
    struct Returning
    {

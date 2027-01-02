@@ -1205,7 +1205,12 @@ private:
 ///
 /// @tparam Signature The handlers' signature, `void(Args...)`.
 template <class Signature>
-class Event;
+class Event
+{
+   static_assert(Internal::DependentFalse<Signature>,
+                 "Event takes a signature that returns void, e.g. Event<void(int)>; "
+                 "use a Delegate for a handler that returns a value");
+};
 
 /// An `Event` whose handlers have the signature `void(Args...)`.
 ///
