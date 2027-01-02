@@ -1,0 +1,5 @@
+25 %, on the UI thread: true
+50 %, on the UI thread: true
+75 %, on the UI thread: true
+100 %, on the UI thread: true
+View destroyed on the UI thread: true

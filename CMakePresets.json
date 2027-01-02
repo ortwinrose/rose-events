@@ -12,8 +12,7 @@
       {
          "name": "vcpkg",
          "hidden": true,
-         "toolchainFile": "${sourceDir}/cmake/vcpkg-if-available.cmake",
-         "cacheVariables": { "VCPKG_MANIFEST_FEATURES": "tests;benchmarks" }
+         "toolchainFile": "${sourceDir}/cmake/vcpkg-if-available.cmake"
       },
       {
          "name": "windows-base",

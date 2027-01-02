@@ -13,6 +13,8 @@ implementation-defined:
 use-system-stdlib: false
 generator: html
 multipage: true
+addons-supplemental:
+  - scripts/mrdocs   # replaces single templates
 output: docs/reference
 warn-if-undocumented: true
 warn-if-doc-error: true

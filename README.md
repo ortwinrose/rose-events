@@ -22,14 +22,16 @@ disconnects, on one thread or many.
   rose-events takes care of most of them itself, and leaves you
   [a short list of rules](docs/rules.md) to follow.
 - **Mistakes fail to compile,** with a message that says how to fix them: a wrong signature, an
-  argument that would dangle, an async handler whose object may be gone.
+  argument that would dangle, an async handler bound to a plain `this`.
 - **No dangling callbacks.** Once unsubscribing returns, the handler never runs again, even while
   other threads may emit: a guarantee other libraries do not give. A `Subscription` member
   unsubscribes on its own when its receiver goes.
 - **No lost exceptions.** A throwing handler never stops the others, and every exception reaches
   you, naming where its handler subscribed.
 - **Sync and async.** Async handlers get their own ordered queue on a thread pool. No event loop
-  needed, but hand a subscription your UI framework's post function and it runs on the UI thread.
+  needed. Hand a subscription your UI framework's post function and it runs on the UI thread:
+  [connect business logic to a view](docs/how-to/custom-executor.md#connect-business-logic-to-a-ui)
+  in one line.
 - **Fast and lean.** About 30 million emissions per second on one core. Standard library only, MIT
   license.
 
@@ -66,7 +68,6 @@ It prints `Temperature: 18.5` and `Heating: on`.
 
 | | rose-events | Boost.Signals2 | sigslot | Qt signals/slots |
 | --- | :---: | :---: | :---: | :---: |
-| Argument types that cannot be passed safely fail to compile | ✅ | ❌ | ❌ | ❌ |
 | A throwing handler does not stop the others | ✅ | ❌ | ❌ | ❌ |
 | A handler never runs after unsubscribing returns, even from another thread or a queue | ✅ | ❌ | ❌ | ❌ |
 | A receiver of a synchronous event may be deleted while other threads emit, whoever owns it | ✅ | ❌ | ❌ | ❌ |
@@ -160,6 +161,9 @@ returns, the old handler has finished and never runs again. None of the other ev
 know of ensures this. A `shared_ptr` cannot give it either: it keeps the receiver alive, but it
 does not stop a call in progress.
 
+You could get the same result by hand, with a mutex and a check for outdated calls in every receiver.
+rose-events solves the hard part once, in the library, so your receivers stay as simple as `Counter`.
+
 ## Documentation
 
 The [tutorial](docs/tutorial.md) for a first tour, [how-to guides](docs/how-to/) for tasks, and
@@ -168,31 +172,76 @@ The [tutorial](docs/tutorial.md) for a first tour, [how-to guides](docs/how-to/)
 ## Getting started
 
 <!-- --8<-- [start:install] -->
-Add the library to a CMake project:
+You need a C++20 compiler, CMake and Git. Check the versions, here with GCC:
+
+```sh
+g++ --version       # 13 or later
+cmake --version     # 3.24 or later
+```
+
+On Debian, Ubuntu and Raspberry Pi OS, `sudo apt install g++ cmake git` installs what is missing.
+
+You need not build the library yourself: CMake downloads and builds it together with your program.
+
+**The quickest way** is to copy the
+[starter project](https://github.com/ortwinrose/rose-events/tree/main/examples/starter), a thermometer
+whose displays come and go while it measures:
+
+```sh
+git clone https://github.com/ortwinrose/rose-events.git
+cp -r rose-events/examples/starter my_project
+cd my_project
+cmake -S . -B build
+cmake --build build
+./build/starter     # with Visual Studio: build\Debug\starter.exe
+```
+
+Then change its `main.cpp` as you like.
+
+**To set up a project by hand**, put this `CMakeLists.txt` next to your `main.cpp`:
 
 ```cmake
+cmake_minimum_required(VERSION 3.24)
+project(my_program LANGUAGES CXX)
+
 include(FetchContent)
 FetchContent_Declare(rose-events
    GIT_REPOSITORY https://github.com/ortwinrose/rose-events.git
    GIT_TAG main)
 FetchContent_MakeAvailable(rose-events)
+
+add_executable(my_program main.cpp)
 target_link_libraries(my_program PRIVATE rose-events::rose-events)
 ```
+
+Then build and run your program:
+
+```sh
+cmake -S . -B build
+cmake --build build
+./build/my_program
+```
+
+In an existing project, you need only the `FetchContent` lines and `target_link_libraries`.
 
 `find_package(rose-events CONFIG REQUIRED)` finds an installed copy instead, and `add_subdirectory`
 takes a copy in your source tree. Both provide the same target.
 <!-- --8<-- [end:install] -->
 
-To build the library, the examples, the tests and the benchmarks, use the presets. They take
-GoogleTest and Google Benchmark from vcpkg where `VCPKG_ROOT` points to a vcpkg checkout, and
-download them otherwise; Visual Studio's bundled vcpkg works. On Windows, use `x64-release` in
-place of `linux-release`.
+### Build the library itself
+
+You need this only to run its tests, examples and benchmarks, or to change the library. The presets
+also need Ninja (`sudo apt install ninja-build`). They take GoogleTest and Google Benchmark from
+vcpkg where `VCPKG_ROOT` points to a vcpkg checkout, and download them otherwise; Visual Studio's
+bundled vcpkg works. On Windows, use `x64-release` in place of `linux-release`.
 
 ```sh
+git clone https://github.com/ortwinrose/rose-events.git
+cd rose-events
 cmake --preset linux-release                # configure
 cmake --build out/build/linux-release       # build
 ctest --preset linux-release                # test
-./out/build/linux-release/quickstart        # run the example
+./out/build/linux-release/quickstart        # the program from "At a glance"
 ```
 
 ## Compilers and build

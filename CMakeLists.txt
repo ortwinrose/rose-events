@@ -100,6 +100,10 @@ if(ROSE_EVENTS_BUILD_EXAMPLES)
    target_link_libraries(safe_unsubscribe PRIVATE rose-events::rose-events)
    rose_events_warnings(quickstart)
    rose_events_warnings(safe_unsubscribe)
+   # Also a project of its own, which users copy
+   add_executable(starter examples/starter/main.cpp)
+   target_link_libraries(starter PRIVATE rose-events::rose-events)
+   rose_events_warnings(starter)
 endif()
 
 # Tests and benchmarks need packages of their own: found installed, or else downloaded
@@ -113,7 +117,8 @@ endif()
 # each program prints with the output the documentation shows
 if(ROSE_EVENTS_BUILD_EXAMPLES)
    foreach(guide IN ITEMS tutorial_event tutorial_thread tutorial_async_event subscribe_handlers
-                        class_hierarchies pass_arguments avoid_deadlocks handle_failures)
+                        class_hierarchies pass_arguments avoid_deadlocks handle_failures
+                        custom_executor)
       add_executable(guide_${guide} examples/guide/${guide}.cpp)
       target_link_libraries(guide_${guide} PRIVATE rose-events::rose-events)
       rose_events_warnings(guide_${guide})
@@ -131,6 +136,7 @@ if(ROSE_EVENTS_BUILD_EXAMPLES)
    if(ROSE_EVENTS_BUILD_TESTS)
       add_test(NAME example_quickstart COMMAND quickstart)
       add_test(NAME example_safe_unsubscribe COMMAND safe_unsubscribe)
+      add_test(NAME example_starter COMMAND starter)
    endif()
 endif()
 

@@ -44,7 +44,8 @@ The first release has no previous one, so it only records its results.
 - [ ] Set the version in `CMakeLists.txt` and `vcpkg.json`.
 - [ ] If the release breaks the ABI, rename `ROSE_EVENTS_ABI_NAMESPACE` in
       `include/rose-events/detail/PlatformDefs.h` and in `cpp.hint`.
-- [ ] Set `GIT_TAG vX.Y.Z` in `README.md` and `docs/tutorial.md`.
+- [ ] Set `GIT_TAG vX.Y.Z` in `README.md`, `docs/tutorial.md` and
+      `examples/starter/CMakeLists.txt`.
 - [ ] In the changelog, turn *Unreleased* into `[X.Y.Z] - YYYY-MM-DD`, add its link, and start a new
       *Unreleased* section.
 - [ ] Set `version` and `date-released` in `CITATION.cff`.

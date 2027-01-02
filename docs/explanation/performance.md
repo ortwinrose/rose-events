@@ -45,6 +45,10 @@ about 5 %, except for emissions from two threads (11 %) and the emitter's own ti
 > emitter's 12 µs. With the CPUs kept awake, an emission to one handler took the emitter about
 > 2.4 µs.
 
+> Rem.: On a Raspberry Pi 5 with Debian's GCC 14, a synchronous emission to one handler took 77 ns. An
+> asynchronous one took the emitter 1.3 µs, and its handler had run after 3.5 µs. Linux runs without
+> a virtual machine there, so waking a thread costs far less.
+
 > Rem.: Where the code lies in memory moves the figures by up to 15 %: a hot loop that spans two
 > cache lines instead of one runs slower. The preset therefore starts every function and every loop
 > on a 64-byte cache line to avoid such sudden changes not caused by source code changes.

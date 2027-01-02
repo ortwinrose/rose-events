@@ -4,6 +4,49 @@ This guide shows how to run the handler of an `AsyncEvent` somewhere other than 
 pool: on a UI thread, on a pool of your own, or on the thread of a test. It also shows how to size
 the shared pool.
 
+## Connect business logic to a UI
+
+Let the business logic emit an `AsyncEvent`, and give each view or view-model an executor that posts
+to the UI thread. The business logic then needs to know nothing about the UI, and:
+
+- **The handler runs on the UI thread**, so it may update the window. It delays neither the business
+  logic nor its other receivers.
+- **The view is destroyed on the UI thread**, if only the UI thread holds and releases its `shared_ptr`.
+- **No outdated value arrives.** Once the view has unsubscribed, its handler is not called again, not
+  even for values that already wait in the queue of the UI thread.
+
+The business logic works on a thread of its own:
+
+```cpp
+--8<-- "examples/guide/custom_executor.cpp:logic"
+```
+
+The executor is a function that posts a task to the UI thread. Here, `ui()` stands in for your UI
+framework ([Give a subscription an executor](#give-a-subscription-an-executor) shows one for Qt):
+
+```cpp
+--8<-- "examples/guide/custom_executor.cpp:executor"
+```
+
+The view passes it to `subscribe()` after the handler. A factory creates the view, because a
+`shared_ptr` must own it before it subscribes:
+
+```cpp
+--8<-- "examples/guide/custom_executor.cpp:view"
+```
+
+The UI thread creates the view, runs its event loop, and closes the view:
+
+```cpp
+--8<-- "examples/guide/custom_executor.cpp:main"
+```
+
+The program prints:
+
+```text
+--8<-- "examples/guide/custom_executor.out"
+```
+
 ## The rules an executor must follow
 
 An executor takes a task and runs it later. It is any callable that takes a `rose_events::Task`, a
