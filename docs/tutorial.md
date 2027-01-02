@@ -172,7 +172,7 @@ A display shows the highest temperature of one thermometer at a time. To switch,
 
 The next code is a stress test, not a realistic program: the thermometer indoors always reports 21.5,
 the one outdoors always -3. So if a call from indoors arrives after the switch to outdoors, the
-highest temperature is above -3. Try this 1000 times, and print the highest temperature outdoors:
+highest temperature is above -3. Try this 100 times, and print the highest temperature outdoors:
 
 ```cpp
 int main() {
@@ -206,7 +206,7 @@ constructor:
 --8<-- "examples/guide/tutorial_thread.cpp:room"
 ```
 
-Create and destroy 1000 rooms as plain local variables. Add to the end of `main()`:
+Create and destroy 100 rooms as plain local variables. Add to the end of `main()`:
 
 ```cpp
 --8<-- "examples/guide/tutorial_thread.cpp:rooms"

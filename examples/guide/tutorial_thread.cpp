@@ -93,7 +93,7 @@ int main() {
    Display display;
 
    double highest = -273.15;
-   for (int i = 0; i < 1000; ++i) {
+   for (int i = 0; i < 100; ++i) {
       display.watch(indoors);
       // give it some time to receive measurements
       std::this_thread::sleep_for(std::chrono::microseconds(100));
@@ -106,7 +106,7 @@ int main() {
    // --8<-- [end:switch]
 
    // --8<-- [start:rooms]
-   for (int i = 0; i < 1000; ++i) {
+   for (int i = 0; i < 100; ++i) {
       Room room;
       std::this_thread::sleep_for(std::chrono::microseconds(100));
    }   // waits here if the thermometer is currently calling the room

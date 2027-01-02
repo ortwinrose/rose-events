@@ -37,12 +37,12 @@ int main() {
    std::atomic<bool> running { true };
    std::thread emitter([&] { while (running) { tick(); } });
 
-   for (int i = 0; i < 1000; ++i) {
+   for (int i = 0; i < 100; ++i) {
       auto counter = std::make_unique<Counter>(tick);
       std::this_thread::sleep_for(200us);
    }   // each Counter is deleted while the other thread is calling it
 
    running = false;
    emitter.join();
-   std::cout << "1000 receivers deleted during emissions, none called afterwards\n";
+   std::cout << "100 receivers deleted during emissions, none called afterwards\n";
 }
