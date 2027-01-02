@@ -1,0 +1,347 @@
+benchEvents, rose-events 0.1.0
+
+Code:        commit c794de9
+Processor:   Intel Core i7-13700, performance cores only
+System:      Ubuntu 24.04.5 under WSL2, kernel 6.18.58.1, Windows power mode "Best performance"
+Compiler:    GCC 14.2.0, preset linux-benchmark:
+             -O3 -march=native -falign-functions=64 -falign-loops=64, link-time optimization
+Command:     taskset -c 0-15 out/build/linux-benchmark/benchmarks/benchEvents --benchmark_repetitions=25
+             twice, on 2027-01-01; the lines of the single repetitions are left out
+
+=== Run 1
+2027-01-01T20:10:01+01:00
+Run on (24 X 2112 MHz CPU s)
+CPU Caches:
+  L1 Data 48 KiB (x12)
+  L1 Instruction 32 KiB (x12)
+  L2 Unified 2048 KiB (x12)
+  L3 Unified 30720 KiB (x1)
+Load Average: 1.00, 0.61, 0.33
+----------------------------------------------------------------------------------------------------
+Benchmark                                                          Time             CPU   Iterations
+----------------------------------------------------------------------------------------------------
+bm_directCall_mean                                             0.206 ns        0.206 ns           25
+bm_directCall_median                                           0.206 ns        0.206 ns           25
+bm_directCall_stddev                                           0.002 ns        0.002 ns           25
+bm_directCall_cv                                                0.83 %          0.83 %            25
+bm_stdFunctionCall_mean                                        0.832 ns        0.832 ns           25
+bm_stdFunctionCall_median                                      0.832 ns        0.831 ns           25
+bm_stdFunctionCall_stddev                                      0.009 ns        0.009 ns           25
+bm_stdFunctionCall_cv                                           1.13 %          1.13 %            25
+bm_sharedPoolPost/real_time_mean                               13253 ns        13235 ns           25
+bm_sharedPoolPost/real_time_median                             13229 ns        13210 ns           25
+bm_sharedPoolPost/real_time_stddev                               132 ns          128 ns           25
+bm_sharedPoolPost/real_time_cv                                  0.99 %          0.96 %            25
+bm_subscribeUnsubscribe/1_mean                                  77.2 ns         77.2 ns           25
+bm_subscribeUnsubscribe/1_median                                77.3 ns         77.3 ns           25
+bm_subscribeUnsubscribe/1_stddev                               0.944 ns        0.941 ns           25
+bm_subscribeUnsubscribe/1_cv                                    1.22 %          1.22 %            25
+bm_subscribeUnsubscribe/10_mean                                 79.1 ns         79.1 ns           25
+bm_subscribeUnsubscribe/10_median                               79.0 ns         79.0 ns           25
+bm_subscribeUnsubscribe/10_stddev                              0.663 ns        0.663 ns           25
+bm_subscribeUnsubscribe/10_cv                                   0.84 %          0.84 %            25
+bm_subscribeUnsubscribe/100_mean                                 109 ns          109 ns           25
+bm_subscribeUnsubscribe/100_median                               109 ns          109 ns           25
+bm_subscribeUnsubscribe/100_stddev                              1.31 ns         1.31 ns           25
+bm_subscribeUnsubscribe/100_cv                                  1.20 %          1.20 %            25
+bm_subscribeUnsubscribeWhileEmitting/1/real_time_mean            388 ns          301 ns           25
+bm_subscribeUnsubscribeWhileEmitting/1/real_time_median          393 ns          305 ns           25
+bm_subscribeUnsubscribeWhileEmitting/1/real_time_stddev         26.3 ns         19.2 ns           25
+bm_subscribeUnsubscribeWhileEmitting/1/real_time_cv             6.77 %          6.37 %            25
+bm_subscribeUnsubscribeWhileEmitting/4/real_time_mean            903 ns          575 ns           25
+bm_subscribeUnsubscribeWhileEmitting/4/real_time_median          901 ns          575 ns           25
+bm_subscribeUnsubscribeWhileEmitting/4/real_time_stddev         12.3 ns         11.6 ns           25
+bm_subscribeUnsubscribeWhileEmitting/4/real_time_cv             1.36 %          2.01 %            25
+bm_emitMember/1_mean                                            30.4 ns         30.4 ns           25
+bm_emitMember/1_median                                          30.4 ns         30.4 ns           25
+bm_emitMember/1_stddev                                         0.441 ns        0.441 ns           25
+bm_emitMember/1_cv                                              1.45 %          1.45 %            25
+bm_emitMember/10_mean                                           37.1 ns         37.1 ns           25
+bm_emitMember/10_median                                         37.1 ns         37.1 ns           25
+bm_emitMember/10_stddev                                        0.414 ns        0.414 ns           25
+bm_emitMember/10_cv                                             1.12 %          1.11 %            25
+bm_emitMember/100_mean                                           161 ns          161 ns           25
+bm_emitMember/100_median                                         161 ns          161 ns           25
+bm_emitMember/100_stddev                                        1.99 ns         1.99 ns           25
+bm_emitMember/100_cv                                            1.24 %          1.24 %            25
+bm_emitLambda/1_mean                                            30.5 ns         30.5 ns           25
+bm_emitLambda/1_median                                          30.7 ns         30.7 ns           25
+bm_emitLambda/1_stddev                                         0.642 ns        0.642 ns           25
+bm_emitLambda/1_cv                                              2.11 %          2.10 %            25
+bm_emitLambda/10_mean                                           34.1 ns         34.1 ns           25
+bm_emitLambda/10_median                                         34.0 ns         34.0 ns           25
+bm_emitLambda/10_stddev                                        0.155 ns        0.155 ns           25
+bm_emitLambda/10_cv                                             0.45 %          0.45 %            25
+bm_emitLambda/100_mean                                           143 ns          143 ns           25
+bm_emitLambda/100_median                                         143 ns          143 ns           25
+bm_emitLambda/100_stddev                                        5.60 ns         5.60 ns           25
+bm_emitLambda/100_cv                                            3.92 %          3.92 %            25
+bm_emitFree_mean                                                31.7 ns         31.6 ns           25
+bm_emitFree_median                                              31.6 ns         31.6 ns           25
+bm_emitFree_stddev                                             0.292 ns        0.291 ns           25
+bm_emitFree_cv                                                  0.92 %          0.92 %            25
+bm_emitStringByValue/1_mean                                     36.6 ns         36.6 ns           25
+bm_emitStringByValue/1_median                                   36.6 ns         36.6 ns           25
+bm_emitStringByValue/1_stddev                                  0.453 ns        0.453 ns           25
+bm_emitStringByValue/1_cv                                       1.24 %          1.24 %            25
+bm_emitStringByValue/10_mean                                     164 ns          164 ns           25
+bm_emitStringByValue/10_median                                   164 ns          164 ns           25
+bm_emitStringByValue/10_stddev                                  2.55 ns         2.55 ns           25
+bm_emitStringByValue/10_cv                                      1.55 %          1.55 %            25
+bm_emitStringByValue/100_mean                                   1362 ns         1362 ns           25
+bm_emitStringByValue/100_median                                 1362 ns         1362 ns           25
+bm_emitStringByValue/100_stddev                                 12.9 ns         12.8 ns           25
+bm_emitStringByValue/100_cv                                     0.94 %          0.94 %            25
+bm_emitStringConstRef/1_mean                                    36.8 ns         36.8 ns           25
+bm_emitStringConstRef/1_median                                  36.7 ns         36.7 ns           25
+bm_emitStringConstRef/1_stddev                                  1.42 ns         1.42 ns           25
+bm_emitStringConstRef/1_cv                                      3.87 %          3.87 %            25
+bm_emitStringConstRef/10_mean                                   42.2 ns         42.2 ns           25
+bm_emitStringConstRef/10_median                                 40.6 ns         40.6 ns           25
+bm_emitStringConstRef/10_stddev                                 2.18 ns         2.18 ns           25
+bm_emitStringConstRef/10_cv                                     5.18 %          5.18 %            25
+bm_emitStringConstRef/100_mean                                   117 ns          117 ns           25
+bm_emitStringConstRef/100_median                                 116 ns          116 ns           25
+bm_emitStringConstRef/100_stddev                                4.70 ns         4.70 ns           25
+bm_emitStringConstRef/100_cv                                    4.02 %          4.01 %            25
+bm_delegateCall_mean                                            24.7 ns         24.7 ns           25
+bm_delegateCall_median                                          24.8 ns         24.8 ns           25
+bm_delegateCall_stddev                                         0.300 ns        0.300 ns           25
+bm_delegateCall_cv                                              1.21 %          1.21 %            25
+bm_asyncEmit/1/real_time_mean                                  12612 ns        12610 ns           25
+bm_asyncEmit/1/real_time_median                                12643 ns        12643 ns           25
+bm_asyncEmit/1/real_time_stddev                                  231 ns          233 ns           25
+bm_asyncEmit/1/real_time_cv                                     1.83 %          1.85 %            25
+bm_asyncEmit/10/real_time_mean                                 13208 ns        13205 ns           25
+bm_asyncEmit/10/real_time_median                               13212 ns        13210 ns           25
+bm_asyncEmit/10/real_time_stddev                                 234 ns          232 ns           25
+bm_asyncEmit/10/real_time_cv                                    1.77 %          1.76 %            25
+bm_asyncEmitWork/1/real_time_mean                             115119 ns       115109 ns           25
+bm_asyncEmitWork/1/real_time_median                           115007 ns       114998 ns           25
+bm_asyncEmitWork/1/real_time_stddev                              566 ns          567 ns           25
+bm_asyncEmitWork/1/real_time_cv                                 0.49 %          0.49 %            25
+bm_asyncEmitWork/4/real_time_mean                             159935 ns       159929 ns           25
+bm_asyncEmitWork/4/real_time_median                           160156 ns       160117 ns           25
+bm_asyncEmitWork/4/real_time_stddev                             1635 ns         1636 ns           25
+bm_asyncEmitWork/4/real_time_cv                                 1.02 %          1.02 %            25
+bm_asyncEmitWork/10/real_time_mean                            349793 ns       349789 ns           25
+bm_asyncEmitWork/10/real_time_median                          350024 ns       350024 ns           25
+bm_asyncEmitWork/10/real_time_stddev                            2384 ns         2382 ns           25
+bm_asyncEmitWork/10/real_time_cv                                0.68 %          0.68 %            25
+bm_asyncEmitterTime/1/iterations:5000/manual_time_mean         11724 ns        48999 ns           25
+bm_asyncEmitterTime/1/iterations:5000/manual_time_median       11694 ns        54047 ns           25
+bm_asyncEmitterTime/1/iterations:5000/manual_time_stddev         512 ns        10052 ns           25
+bm_asyncEmitterTime/1/iterations:5000/manual_time_cv            4.37 %         20.51 %            25
+bm_asyncEmitterTime/10/iterations:5000/manual_time_mean        12522 ns        49436 ns           25
+bm_asyncEmitterTime/10/iterations:5000/manual_time_median      12401 ns        48666 ns           25
+bm_asyncEmitterTime/10/iterations:5000/manual_time_stddev       1476 ns         6329 ns           25
+bm_asyncEmitterTime/10/iterations:5000/manual_time_cv          11.79 %         12.80 %            25
+bm_asyncThroughput/1/real_time_mean                            52675 ns        52509 ns           25 perEmission=52.6745ns
+bm_asyncThroughput/1/real_time_median                          52168 ns        52022 ns           25 perEmission=52.1681ns
+bm_asyncThroughput/1/real_time_stddev                           1414 ns         1427 ns           25 perEmission=1.41405ns
+bm_asyncThroughput/1/real_time_cv                               2.68 %          2.72 %            25 perEmission=2.68%
+bm_asyncThroughput/10/real_time_mean                          307556 ns       307465 ns           25 perEmission=307.556ns
+bm_asyncThroughput/10/real_time_median                        307042 ns       306924 ns           25 perEmission=307.042ns
+bm_asyncThroughput/10/real_time_stddev                          5302 ns         5300 ns           25 perEmission=5.30213ns
+bm_asyncThroughput/10/real_time_cv                              1.72 %          1.72 %            25 perEmission=1.72%
+bm_asyncThroughputString/1/real_time_mean                      96614 ns        96410 ns           25 perEmission=96.6138ns
+bm_asyncThroughputString/1/real_time_median                    98382 ns        98140 ns           25 perEmission=98.382ns
+bm_asyncThroughputString/1/real_time_stddev                     3412 ns         3409 ns           25 perEmission=3.41172ns
+bm_asyncThroughputString/1/real_time_cv                         3.53 %          3.54 %            25 perEmission=3.53%
+bm_asyncThroughputString/10/real_time_mean                    587954 ns       556973 ns           25 perEmission=587.954ns
+bm_asyncThroughputString/10/real_time_median                  589644 ns       558165 ns           25 perEmission=589.644ns
+bm_asyncThroughputString/10/real_time_stddev                    9171 ns         7397 ns           25 perEmission=9.17069ns
+bm_asyncThroughputString/10/real_time_cv                        1.56 %          1.33 %            25 perEmission=1.56%
+bm_emitContended/real_time/threads:1_mean                       1106 ns         1106 ns           25
+bm_emitContended/real_time/threads:1_median                     1106 ns         1106 ns           25
+bm_emitContended/real_time/threads:1_stddev                     9.74 ns         9.74 ns           25
+bm_emitContended/real_time/threads:1_cv                         0.88 %          0.88 %            25
+bm_emitContended/real_time/threads:2_mean                       1148 ns         1146 ns           25
+bm_emitContended/real_time/threads:2_median                     1149 ns         1148 ns           25
+bm_emitContended/real_time/threads:2_stddev                     6.22 ns         5.95 ns           25
+bm_emitContended/real_time/threads:2_cv                         0.54 %          0.52 %            25
+bm_emitContended/real_time/threads:4_mean                       1163 ns         1145 ns           25
+bm_emitContended/real_time/threads:4_median                     1162 ns         1144 ns           25
+bm_emitContended/real_time/threads:4_stddev                     6.71 ns         4.46 ns           25
+bm_emitContended/real_time/threads:4_cv                         0.58 %          0.39 %            25
+bm_emitContendedTrivial/real_time/threads:1_mean                31.3 ns         31.3 ns           25
+bm_emitContendedTrivial/real_time/threads:1_median              31.4 ns         31.4 ns           25
+bm_emitContendedTrivial/real_time/threads:1_stddev             0.223 ns        0.223 ns           25
+bm_emitContendedTrivial/real_time/threads:1_cv                  0.71 %          0.71 %            25
+bm_emitContendedTrivial/real_time/threads:2_mean                 183 ns          135 ns           25
+bm_emitContendedTrivial/real_time/threads:2_median               186 ns          137 ns           25
+bm_emitContendedTrivial/real_time/threads:2_stddev              8.28 ns         5.41 ns           25
+bm_emitContendedTrivial/real_time/threads:2_cv                  4.51 %          4.00 %            25
+bm_emitContendedTrivial/real_time/threads:4_mean                 304 ns          198 ns           25
+bm_emitContendedTrivial/real_time/threads:4_median               305 ns          198 ns           25
+bm_emitContendedTrivial/real_time/threads:4_stddev              4.08 ns         2.97 ns           25
+bm_emitContendedTrivial/real_time/threads:4_cv                  1.34 %          1.50 %            25
+
+=== Run 2
+2027-01-01T20:35:02+01:00
+Run on (24 X 2112 MHz CPU s)
+CPU Caches:
+  L1 Data 48 KiB (x12)
+  L1 Instruction 32 KiB (x12)
+  L2 Unified 2048 KiB (x12)
+  L3 Unified 30720 KiB (x1)
+Load Average: 0.21, 0.30, 0.55
+----------------------------------------------------------------------------------------------------
+Benchmark                                                          Time             CPU   Iterations
+----------------------------------------------------------------------------------------------------
+bm_directCall_mean                                             0.205 ns        0.205 ns           25
+bm_directCall_median                                           0.205 ns        0.205 ns           25
+bm_directCall_stddev                                           0.002 ns        0.002 ns           25
+bm_directCall_cv                                                0.95 %          0.95 %            25
+bm_stdFunctionCall_mean                                        0.825 ns        0.825 ns           25
+bm_stdFunctionCall_median                                      0.827 ns        0.827 ns           25
+bm_stdFunctionCall_stddev                                      0.010 ns        0.010 ns           25
+bm_stdFunctionCall_cv                                           1.22 %          1.22 %            25
+bm_sharedPoolPost/real_time_mean                               13034 ns        13015 ns           25
+bm_sharedPoolPost/real_time_median                             13039 ns        13024 ns           25
+bm_sharedPoolPost/real_time_stddev                              64.7 ns         64.1 ns           25
+bm_sharedPoolPost/real_time_cv                                  0.50 %          0.49 %            25
+bm_subscribeUnsubscribe/1_mean                                  76.4 ns         76.4 ns           25
+bm_subscribeUnsubscribe/1_median                                77.2 ns         77.2 ns           25
+bm_subscribeUnsubscribe/1_stddev                                1.56 ns         1.56 ns           25
+bm_subscribeUnsubscribe/1_cv                                    2.04 %          2.04 %            25
+bm_subscribeUnsubscribe/10_mean                                 78.9 ns         78.9 ns           25
+bm_subscribeUnsubscribe/10_median                               78.8 ns         78.8 ns           25
+bm_subscribeUnsubscribe/10_stddev                              0.352 ns        0.349 ns           25
+bm_subscribeUnsubscribe/10_cv                                   0.45 %          0.44 %            25
+bm_subscribeUnsubscribe/100_mean                                 112 ns          112 ns           25
+bm_subscribeUnsubscribe/100_median                               112 ns          112 ns           25
+bm_subscribeUnsubscribe/100_stddev                              1.63 ns         1.63 ns           25
+bm_subscribeUnsubscribe/100_cv                                  1.45 %          1.45 %            25
+bm_subscribeUnsubscribeWhileEmitting/1/real_time_mean            393 ns          306 ns           25
+bm_subscribeUnsubscribeWhileEmitting/1/real_time_median          390 ns          303 ns           25
+bm_subscribeUnsubscribeWhileEmitting/1/real_time_stddev         16.8 ns         12.2 ns           25
+bm_subscribeUnsubscribeWhileEmitting/1/real_time_cv             4.26 %          4.00 %            25
+bm_subscribeUnsubscribeWhileEmitting/4/real_time_mean            879 ns          557 ns           25
+bm_subscribeUnsubscribeWhileEmitting/4/real_time_median          881 ns          558 ns           25
+bm_subscribeUnsubscribeWhileEmitting/4/real_time_stddev         15.0 ns         9.76 ns           25
+bm_subscribeUnsubscribeWhileEmitting/4/real_time_cv             1.71 %          1.75 %            25
+bm_emitMember/1_mean                                            30.1 ns         30.1 ns           25
+bm_emitMember/1_median                                          30.3 ns         30.3 ns           25
+bm_emitMember/1_stddev                                         0.632 ns        0.633 ns           25
+bm_emitMember/1_cv                                              2.10 %          2.10 %            25
+bm_emitMember/10_mean                                           36.1 ns         36.1 ns           25
+bm_emitMember/10_median                                         36.1 ns         36.1 ns           25
+bm_emitMember/10_stddev                                        0.101 ns        0.102 ns           25
+bm_emitMember/10_cv                                             0.28 %          0.28 %            25
+bm_emitMember/100_mean                                           159 ns          159 ns           25
+bm_emitMember/100_median                                         160 ns          160 ns           25
+bm_emitMember/100_stddev                                        2.91 ns         2.91 ns           25
+bm_emitMember/100_cv                                            1.83 %          1.83 %            25
+bm_emitLambda/1_mean                                            30.6 ns         30.6 ns           25
+bm_emitLambda/1_median                                          30.6 ns         30.6 ns           25
+bm_emitLambda/1_stddev                                         0.410 ns        0.409 ns           25
+bm_emitLambda/1_cv                                              1.34 %          1.34 %            25
+bm_emitLambda/10_mean                                           34.9 ns         34.9 ns           25
+bm_emitLambda/10_median                                         34.9 ns         34.9 ns           25
+bm_emitLambda/10_stddev                                        0.337 ns        0.337 ns           25
+bm_emitLambda/10_cv                                             0.97 %          0.97 %            25
+bm_emitLambda/100_mean                                           144 ns          144 ns           25
+bm_emitLambda/100_median                                         143 ns          143 ns           25
+bm_emitLambda/100_stddev                                        3.73 ns         3.73 ns           25
+bm_emitLambda/100_cv                                            2.59 %          2.59 %            25
+bm_emitFree_mean                                                31.5 ns         31.5 ns           25
+bm_emitFree_median                                              31.5 ns         31.5 ns           25
+bm_emitFree_stddev                                             0.248 ns        0.248 ns           25
+bm_emitFree_cv                                                  0.79 %          0.79 %            25
+bm_emitStringByValue/1_mean                                     35.7 ns         35.7 ns           25
+bm_emitStringByValue/1_median                                   35.4 ns         35.4 ns           25
+bm_emitStringByValue/1_stddev                                  0.701 ns        0.702 ns           25
+bm_emitStringByValue/1_cv                                       1.96 %          1.97 %            25
+bm_emitStringByValue/10_mean                                     160 ns          160 ns           25
+bm_emitStringByValue/10_median                                   159 ns          159 ns           25
+bm_emitStringByValue/10_stddev                                  1.62 ns         1.62 ns           25
+bm_emitStringByValue/10_cv                                      1.01 %          1.01 %            25
+bm_emitStringByValue/100_mean                                   1341 ns         1341 ns           25
+bm_emitStringByValue/100_median                                 1340 ns         1340 ns           25
+bm_emitStringByValue/100_stddev                                 15.6 ns         15.6 ns           25
+bm_emitStringByValue/100_cv                                     1.17 %          1.17 %            25
+bm_emitStringConstRef/1_mean                                    36.3 ns         36.3 ns           25
+bm_emitStringConstRef/1_median                                  36.4 ns         36.4 ns           25
+bm_emitStringConstRef/1_stddev                                 0.360 ns        0.360 ns           25
+bm_emitStringConstRef/1_cv                                      0.99 %          0.99 %            25
+bm_emitStringConstRef/10_mean                                   40.8 ns         40.8 ns           25
+bm_emitStringConstRef/10_median                                 40.9 ns         40.9 ns           25
+bm_emitStringConstRef/10_stddev                                0.335 ns        0.338 ns           25
+bm_emitStringConstRef/10_cv                                     0.82 %          0.83 %            25
+bm_emitStringConstRef/100_mean                                   115 ns          115 ns           25
+bm_emitStringConstRef/100_median                                 115 ns          115 ns           25
+bm_emitStringConstRef/100_stddev                                1.12 ns         1.12 ns           25
+bm_emitStringConstRef/100_cv                                    0.97 %          0.97 %            25
+bm_delegateCall_mean                                            24.5 ns         24.5 ns           25
+bm_delegateCall_median                                          24.5 ns         24.5 ns           25
+bm_delegateCall_stddev                                         0.240 ns        0.240 ns           25
+bm_delegateCall_cv                                              0.98 %          0.98 %            25
+bm_asyncEmit/1/real_time_mean                                  12478 ns        12476 ns           25
+bm_asyncEmit/1/real_time_median                                12481 ns        12480 ns           25
+bm_asyncEmit/1/real_time_stddev                                  165 ns          165 ns           25
+bm_asyncEmit/1/real_time_cv                                     1.32 %          1.32 %            25
+bm_asyncEmit/10/real_time_mean                                 12753 ns        12750 ns           25
+bm_asyncEmit/10/real_time_median                               12496 ns        12493 ns           25
+bm_asyncEmit/10/real_time_stddev                                 393 ns          393 ns           25
+bm_asyncEmit/10/real_time_cv                                    3.08 %          3.08 %            25
+bm_asyncEmitWork/1/real_time_mean                             120410 ns       120399 ns           25
+bm_asyncEmitWork/1/real_time_median                           120531 ns       120522 ns           25
+bm_asyncEmitWork/1/real_time_stddev                              785 ns          782 ns           25
+bm_asyncEmitWork/1/real_time_cv                                 0.65 %          0.65 %            25
+bm_asyncEmitWork/4/real_time_mean                             157917 ns       157913 ns           25
+bm_asyncEmitWork/4/real_time_median                           158161 ns       158161 ns           25
+bm_asyncEmitWork/4/real_time_stddev                             1913 ns         1912 ns           25
+bm_asyncEmitWork/4/real_time_cv                                 1.21 %          1.21 %            25
+bm_asyncEmitWork/10/real_time_mean                            350519 ns       350504 ns           25
+bm_asyncEmitWork/10/real_time_median                          350616 ns       350618 ns           25
+bm_asyncEmitWork/10/real_time_stddev                            3585 ns         3581 ns           25
+bm_asyncEmitWork/10/real_time_cv                                1.02 %          1.02 %            25
+bm_asyncEmitterTime/1/iterations:5000/manual_time_mean         12806 ns        38475 ns           25
+bm_asyncEmitterTime/1/iterations:5000/manual_time_median       12527 ns        35887 ns           25
+bm_asyncEmitterTime/1/iterations:5000/manual_time_stddev        1876 ns         7274 ns           25
+bm_asyncEmitterTime/1/iterations:5000/manual_time_cv           14.65 %         18.91 %            25
+bm_asyncEmitterTime/10/iterations:5000/manual_time_mean        13196 ns        50238 ns           25
+bm_asyncEmitterTime/10/iterations:5000/manual_time_median      14206 ns        45012 ns           25
+bm_asyncEmitterTime/10/iterations:5000/manual_time_stddev       2034 ns         7957 ns           25
+bm_asyncEmitterTime/10/iterations:5000/manual_time_cv          15.42 %         15.84 %            25
+bm_asyncThroughput/1/real_time_mean                            55064 ns        54963 ns           25 perEmission=55.0643ns
+bm_asyncThroughput/1/real_time_median                          54968 ns        54875 ns           25 perEmission=54.9681ns
+bm_asyncThroughput/1/real_time_stddev                            445 ns          441 ns           25 perEmission=445.378ps
+bm_asyncThroughput/1/real_time_cv                               0.81 %          0.80 %            25 perEmission=0.81%
+bm_asyncThroughput/10/real_time_mean                          306748 ns       306630 ns           25 perEmission=306.748ns
+bm_asyncThroughput/10/real_time_median                        308165 ns       308054 ns           25 perEmission=308.165ns
+bm_asyncThroughput/10/real_time_stddev                          7222 ns         7219 ns           25 perEmission=7.22164ns
+bm_asyncThroughput/10/real_time_cv                              2.35 %          2.35 %            25 perEmission=2.35%
+bm_asyncThroughputString/1/real_time_mean                      95690 ns        95437 ns           25 perEmission=95.6903ns
+bm_asyncThroughputString/1/real_time_median                    95791 ns        95561 ns           25 perEmission=95.7907ns
+bm_asyncThroughputString/1/real_time_stddev                      776 ns          782 ns           25 perEmission=776.19ps
+bm_asyncThroughputString/1/real_time_cv                         0.81 %          0.82 %            25 perEmission=0.81%
+bm_asyncThroughputString/10/real_time_mean                    574919 ns       547833 ns           25 perEmission=574.919ns
+bm_asyncThroughputString/10/real_time_median                  574459 ns       546761 ns           25 perEmission=574.459ns
+bm_asyncThroughputString/10/real_time_stddev                    4511 ns         4180 ns           25 perEmission=4.51107ns
+bm_asyncThroughputString/10/real_time_cv                        0.78 %          0.76 %            25 perEmission=0.78%
+bm_emitContended/real_time/threads:1_mean                       1076 ns         1076 ns           25
+bm_emitContended/real_time/threads:1_median                     1072 ns         1072 ns           25
+bm_emitContended/real_time/threads:1_stddev                     14.4 ns         14.4 ns           25
+bm_emitContended/real_time/threads:1_cv                         1.33 %          1.33 %            25
+bm_emitContended/real_time/threads:2_mean                       1113 ns         1111 ns           25
+bm_emitContended/real_time/threads:2_median                     1113 ns         1111 ns           25
+bm_emitContended/real_time/threads:2_stddev                     2.29 ns         2.21 ns           25
+bm_emitContended/real_time/threads:2_cv                         0.21 %          0.20 %            25
+bm_emitContended/real_time/threads:4_mean                       1182 ns         1154 ns           25
+bm_emitContended/real_time/threads:4_median                     1183 ns         1154 ns           25
+bm_emitContended/real_time/threads:4_stddev                     7.23 ns         6.06 ns           25
+bm_emitContended/real_time/threads:4_cv                         0.61 %          0.53 %            25
+bm_emitContendedTrivial/real_time/threads:1_mean                31.2 ns         31.2 ns           25
+bm_emitContendedTrivial/real_time/threads:1_median              31.2 ns         31.2 ns           25
+bm_emitContendedTrivial/real_time/threads:1_stddev             0.316 ns        0.316 ns           25
+bm_emitContendedTrivial/real_time/threads:1_cv                  1.01 %          1.01 %            25
+bm_emitContendedTrivial/real_time/threads:2_mean                 206 ns          171 ns           25
+bm_emitContendedTrivial/real_time/threads:2_median               207 ns          172 ns           25
+bm_emitContendedTrivial/real_time/threads:2_stddev              8.27 ns         6.06 ns           25
+bm_emitContendedTrivial/real_time/threads:2_cv                  4.01 %          3.55 %            25
+bm_emitContendedTrivial/real_time/threads:4_mean                 306 ns          201 ns           25
+bm_emitContendedTrivial/real_time/threads:4_median               307 ns          202 ns           25
+bm_emitContendedTrivial/real_time/threads:4_stddev              4.99 ns         3.23 ns           25
+bm_emitContendedTrivial/real_time/threads:4_cv                  1.63 %          1.61 %            25
