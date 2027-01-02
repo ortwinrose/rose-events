@@ -10,6 +10,7 @@ copyright: Copyright &copy; 2026 Ortwin Rose. MIT license.
 
 theme:
   name: material
+  font: false   # the reader's system fonts: Google Fonts would receive each visitor's IP address
   features:
     - content.code.copy
     - navigation.footer

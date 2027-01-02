@@ -325,7 +325,12 @@ variable. Take an `AsyncEvent` if you need the additional robustness it provides
 listed [above](#async-event).
 
 Both unsubscribe the same way: when the receiver goes, its `Subscription` unsubscribes it, and no
-call arrives afterwards, not even one from an emission that is still queued.
+call arrives afterwards, not even one from an emission that is still queued. With an `AsyncEvent`, a
+running call keeps the receiver alive until it ends, so releasing the `shared_ptr` does not wait for
+it. Reset the `Subscription` first if you then destroy something else that the handler uses.
+
+**Do you need both?** Whether a handler runs synchronously depends on the event, not on the receiver.
+An emitter with both kinds of receiver has two events, an `Event` and an `AsyncEvent`, and emits both.
 
 ## What you have learned
 

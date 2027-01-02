@@ -41,6 +41,20 @@ wait is why your program must hold no lock while it unsubscribes.
   is not destroyed while its handler runs. This holds in class hierarchies too: a derived class need
   not know which events its base classes handle.
 
+### Releasing a tracked receiver
+
+A running call of an `AsyncEvent` holds a `shared_ptr` to its receiver. If you release your own
+`shared_ptr` meanwhile, this does not wait for the call. The receiver is destroyed once the call has
+ended, on the thread of the handler. This has two consequences:
+
+- **Reset the `Subscription` first if you then destroy an object that the handler uses** but the
+  receiver does not own. `reset()` waits for the running call, and no other call follows.
+- **The destructor of the receiver must not depend on the thread it runs on.** Even after `reset()`, it
+  may run on the thread of the handler, because the call releases its `shared_ptr` last. If a receiver
+  must be destroyed on a certain thread, such as a UI thread,
+  [run its handlers there as well](../how-to/custom-executor.md#give-a-subscription-an-executor), and
+  release it only there.
+
 ## A failing handler does not cut off the others
 
 Every handler of an emission is called, even if an earlier one throws. A failure thus stays within
