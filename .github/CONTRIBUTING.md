@@ -58,7 +58,8 @@ version 22. Run it before you open a pull request.
 - **It is formatted** with clang-format 22, and clang-tidy 22 has no findings in `include/` and
   `src/`. Other versions may lay out the code or judge it differently.
 
-If you use an AI assistant, you must understand, test and be able to explain every line you submit.
+If you use an AI assistant, you must understand, test and be able to explain every line you submit. A
+pull request that does not show this is closed without a review.
 
 Your contribution is published under the repository's [MIT license](../LICENSE). There is no
 contributor license agreement to sign.
